@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raksha-Suraksha | Project Presentation</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Orbitron:wght@500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 🚀 1. THEME VARIABLES */
+        :root {
+            --bg-deep: #030712;
+            --bg-panel: rgba(15, 23, 42, 0.85);
+            --cyan-glow: #00E5FF;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --border-line: rgba(0, 229, 255, 0.2);
+            --danger: #EF4444;
+            --success: #10B981;
+            --warning: #F59E0B;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-deep); color: var(--text-main); overflow-x: hidden; }
+
+        /* 🚀 2. GEOMETRIC BACKGROUND */
+        .grid-overlay {
+            position: fixed; inset: 0; z-index: -2; pointer-events: none;
+            background-image: linear-gradient(var(--border-line) 1px, transparent 1px), linear-gradient(90deg, var(--border-line) 1px, transparent 1px);
+            background-size: 60px 60px; opacity: 0.15;
+        }
+        .glow-orb { position: fixed; width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,229,255,0.1) 0%, transparent 70%); top: -200px; left: -200px; z-index: -1; pointer-events: none; }
+
+        /* 🚀 3. NAVIGATION */
+        nav { position: fixed; top: 0; width: 100%; padding: 20px 5%; background: rgba(3, 7, 18, 0.9); backdrop-filter: blur(10px); z-index: 1000; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-line); }
+        .brand { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 900; color: var(--text-main); letter-spacing: 2px; }
+        .brand span { color: var(--danger); }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-family: 'Space Mono', monospace; font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--cyan-glow); text-shadow: 0 0 10px var(--cyan-glow); }
+
+        /* 🚀 4. SECTIONS & ANIMATIONS */
+        section { min-height: 100vh; padding: 120px 5%; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; }
+        .content-wrapper { max-width: 1200px; width: 100%; z-index: 10; }
+        
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .sec-title { font-family: 'Orbitron', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; text-align: center; margin-bottom: 20px; text-transform: uppercase; color: var(--text-main); letter-spacing: 2px; }
+        .sec-subtitle { font-family: 'Space Mono', monospace; font-size: 1.1rem; color: var(--cyan-glow); text-align: center; margin-bottom: 60px; letter-spacing: 1px; }
+
+        /* 🚀 5. HERO / 3D INTRO */
+        #hero { text-align: center; perspective: 1000px; }
+        .hero-title-3d { 
+            font-family: 'Orbitron', sans-serif; font-size: clamp(3rem, 8vw, 6rem); font-weight: 900; 
+            color: transparent; -webkit-text-stroke: 2px var(--cyan-glow);
+            text-shadow: 0 0 30px rgba(0,229,255,0.4); margin-bottom: 20px;
+            transform-style: preserve-3d; animation: float3D 6s ease-in-out infinite;
+        }
+        @keyframes float3D { 0%, 100% { transform: translateY(0) rotateX(5deg) rotateY(-5deg); } 50% { transform: translateY(-20px) rotateX(-5deg) rotateY(5deg); } }
+        .btn-start { margin-top: 40px; padding: 15px 40px; font-family: 'Space Mono', monospace; font-weight: 800; font-size: 1.2rem; background: var(--cyan-glow); color: var(--bg-deep); border: none; border-radius: 30px; cursor: pointer; text-transform: uppercase; transition: 0.3s; text-decoration: none; display: inline-block;}
+        .btn-start:hover { box-shadow: 0 0 30px var(--cyan-glow); transform: scale(1.05); }
+
+        /* 🚀 6. PURPOSE CARDS */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--bg-panel); border: 1px solid var(--border-line); border-radius: 12px; padding: 40px; backdrop-filter: blur(10px); transition: transform 0.4s; }
+        .card:hover { transform: translateY(-10px); border-color: var(--cyan-glow); box-shadow: 0 10px 30px rgba(0,229,255,0.1); }
+        .c-icon { font-size: 2.5rem; margin-bottom: 20px; }
+        .card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; margin-bottom: 15px; color: var(--text-main); }
+        .card p { font-size: 1rem; color: var(--text-muted); line-height: 1.7; }
+
+        /* 🚀 7. THE ARCHITECTURE FLOWCHART */
+        .flowchart-container { background: rgba(0,0,0,0.5); border: 1px solid var(--border-line); border-radius: 20px; padding: 50px; position: relative; margin-top: 40px;}
+        .flow-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; align-items: center; text-align: center; position: relative; z-index: 2;}
+        
+        .flow-node { background: var(--bg-deep); border: 2px solid var(--cyan-glow); padding: 25px; border-radius: 12px; box-shadow: 0 0 20px rgba(0,229,255,0.2); position: relative;}
+        .flow-node.danger { border-color: var(--danger); box-shadow: 0 0 20px rgba(239,68,68,0.2); }
+        .flow-node.success { border-color: var(--success); box-shadow: 0 0 20px rgba(16,185,129,0.2); }
+        .node-icon { font-size: 2rem; margin-bottom: 10px; }
+        .node-title { font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 1.1rem; margin-bottom: 5px; }
+        .node-desc { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--text-muted); }
+
+        /* Connecting Lines */
+        .line-horizontal { position: absolute; top: 50%; left: 100%; width: 40px; height: 2px; background: var(--cyan-glow); transform: translateY(-50%); z-index: -1; }
+        .line-horizontal::after { content: '►'; position: absolute; right: -10px; top: -9px; color: var(--cyan-glow); font-size: 1rem;}
+        
+        /* Offline Flow Logic */
+        .offline-path { grid-column: 1 / -1; display: flex; justify-content: center; margin-top: 40px; padding-top: 40px; border-top: 2px dashed var(--warning); position: relative; }
+        .offline-path::before { content: 'OFFLINE FALLBACK ROUTING'; position: absolute; top: -12px; background: var(--bg-deep); padding: 0 15px; font-family: 'Space Mono', monospace; color: var(--warning); font-size: 0.8rem; font-weight: 700; letter-spacing: 2px;}
+
+        /* 🚀 8. TEAM SECTION */
+        .team-grid { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;}
+        .team-card { text-align: center; width: 250px; }
+        .avatar { width: 150px; height: 150px; border-radius: 50%; background: var(--border-line); margin: 0 auto 20px; border: 3px solid var(--cyan-glow); display: flex; justify-content: center; align-items: center; font-size: 3rem; box-shadow: 0 0 20px rgba(0,229,255,0.3);}
+        .team-card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.3rem; margin-bottom: 5px; }
+        .team-card p { font-family: 'Space Mono', monospace; color: var(--text-muted); font-size: 0.9rem; }
+
+        /* 🚀 9. LIVE DEMO BUTTON */
+        .rainbow-btn {
+            position: relative; padding: 25px 60px; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.5rem;
+            color: var(--text-main); background: var(--bg-deep); border-radius: 50px; text-decoration: none;
+            letter-spacing: 3px; text-transform: uppercase; display: inline-flex; align-items: center; gap: 15px;
+            z-index: 1; transition: 0.3s; border: 2px solid transparent;
+        }
+        .rainbow-btn::before {
+            content: ''; position: absolute; inset: -4px; border-radius: 55px; z-index: -1;
+            background: linear-gradient(90deg, #00E5FF, #10B981, #F59E0B, #EF4444, #00E5FF);
+            background-size: 400%; animation: rainbow-glow 8s linear infinite; opacity: 0.8; transition: 0.3s;
+        }
+        .rainbow-btn:hover { color: #FFF; box-shadow: 0 0 50px rgba(0, 229, 255, 0.6); transform: scale(1.05);}
+        @keyframes rainbow-glow { 0% { background-position: 0% 50%; } 100% { background-position: 400% 50%; } }
+
+        @media (max-width: 900px) {
+            .flow-grid { grid-template-columns: 1fr; }
+            .line-horizontal { display: none; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-overlay"></div>
+    <div class="glow-orb"></div>
+
+    <nav>
+        <div class="brand">RAKSHA<span>-</span>SURAKSHA</div>
+        <ul class="nav-links">
+            <li><a href="#purpose">Purpose</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#modules">Modules</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#demo">Live Demo</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero">
+        <div class="content-wrapper reveal">
+            <h1 class="hero-title-3d">PROJECT SENTINEL</h1>
+            <p style="font-family: 'Space Mono', monospace; font-size: 1.5rem; color: var(--text-muted); margin-bottom: 10px;">Advanced Tactical Tracking & Security</p>
+            <p style="color: var(--cyan-glow); font-weight: 700; letter-spacing: 5px; margin-bottom: 40px;">BCA FINAL YEAR PROJECT</p>
+            <a href="#purpose" class="btn-start">INITIALIZE PRESENTATION ↓</a>
+        </div>
+    </section>
+
+    <section id="purpose">
+        <div class="content-wrapper reveal">
+            <h2 class="sec-title">Why Raksha-Suraksha?</h2>
+            <p class="sec-subtitle">Bridging the gap in modern device security.</p>
+            
+            <div class="grid-3">
+                <div class="card">
+                    <div class="c-icon">🚨</div>
+                    <h3>The Problem</h3>
+                    <p>Standard device tracking fails the moment a thief turns off mobile data or powers down the device. Existing solutions offer no deep hardware control.</p>
+                </div>
+                <div class="card">
+                    <div class="c-icon">🛡️</div>
+                    <h3>The Solution</h3>
+                    <p>A 3-Tier architecture that integrates an unkillable background Android Service, Firebase Cloud Messaging, and an Offline SMS payload network.</p>
+                </div>
+                <div class="card">
+                    <div class="c-icon">⚡</div>
+                    <h3>The Impact</h3>
+                    <p>Empowers users with absolute remote control. Force device locks, trigger sirens, and extract evidence instantly, regardless of the thief's actions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="architecture">
+        <div class="content-wrapper reveal">
+            <h2 class="sec-title">System Architecture</h2>
+            <p class="sec-subtitle">Real-Time Web-to-Device Synchronization Pipeline</p>
+
+            <div class="flowchart-container">
+                <div class="flow-grid">
+                    
+                    <div class="flow-node">
+                        <div class="node-icon">💻</div>
+                        <div class="node-title">Web Dashboard</div>
+                        <div class="node-desc">Angular / JS Front-End<br>Agent Authenticated</div>
+                        <div class="line-horizontal"></div>
+                    </div>
+
+                    <div class="flow-node success">
+                        <div class="node-icon">⚡</div>
+                        <div class="node-title">Firebase RTDB</div>
+                        <div class="node-desc">Secure JSON Socket<br>State Change Publisher</div>
+                        <div class="line-horizontal"></div>
+                    </div>
+
+                    <div class="flow-node">
+                        <div class="node-icon">📱</div>
+                        <div class="node-title">Sentinel-X App</div>
+                        <div class="node-desc">Android Java Native<br>ValueEventListener</div>
+                    </div>
+
+                </div>
+
+                <div class="offline-path">
+                    <div class="flow-grid" style="grid-template-columns: 1fr 1fr; width: 100%; max-width: 800px; margin: 0 auto;">
+                        <div class="flow-node danger" style="border-style: dashed;">
+                            <div class="node-icon">💬</div>
+                            <div class="node-title">SMS Command Gateway</div>
+                            <div class="node-desc">Encrypted Offline Payload</div>
+                        </div>
+                        <div class="flow-node" style="border-style: dashed;">
+                            <div class="node-icon">🤖</div>
+                            <div class="node-title">SmsReceiver.java</div>
+                            <div class="node-desc">Bypasses Network Needs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="modules">
+        <div class="content-wrapper reveal">
+            <h2 class="sec-title">Core Modules</h2>
+            <p class="sec-subtitle">Five Pillars of Defense</p>
+
+            <div class="grid-3">
+                <div class="card" style="border-top: 3px solid var(--cyan-glow);">
+                    <h3>1. App Linking</h3>
+                    <p>Firebase Authentication maps the Web Dashboard UID to the physical Android device, creating an isolated, secure tunnel for commands.</p>
+                </div>
+                <div class="card" style="border-top: 3px solid var(--warning);">
+                    <h3>2. App Controls</h3>
+                    <p>Accessibility Services allow the web terminal to remotely lock screens, force 100% media volume, and execute the Anti-Theft Siren.</p>
+                </div>
+                <div class="card" style="border-top: 3px solid var(--danger);">
+                    <h3>3. Live Location Radar</h3>
+                    <p>Foreground Services ping network and GPS providers, transmitting live coordinates to the dashboard or via SMS if offline.</p>
+                </div>
+                <div class="card" style="border-top: 3px solid var(--success);">
+                    <h3>4. Message Control</h3>
+                    <p>The Custom SOS Vault allows users to store emergency contacts. The system can remotely force the compromised device to dial 112/108.</p>
+                </div>
+                <div class="card" style="border-top: 3px solid #A855F7;">
+                    <h3>5. Tier-3 Vault</h3>
+                    <p>A secure digital repository designed to capture and hold photographic/audio evidence if the device is tampered with.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team">
+        <div class="content-wrapper reveal">
+            <h2 class="sec-title">The Engineering Team</h2>
+            <p class="sec-subtitle">Developers behind Raksha-Suraksha</p>
+
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="avatar">👨‍💻</div>
+                    <h3>Jack</h3>
+                    <p>Lead System Architect<br>Android & Full-Stack</p>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">👨‍💻</div>
+                    <h3>Team Member 2</h3>
+                    <p>Backend / Firebase Dev</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="demo" style="min-height: 60vh;">
+        <div class="content-wrapper reveal" style="text-align: center;">
+            <h2 class="sec-title" style="margin-bottom: 50px;">System Ready</h2>
+            <a href="index.html" class="rainbow-btn">⚡ INITIATE LIVE DEMO</a>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            function revealOnScroll() {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 150;
+
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Trigger immediately on load
+        });
+    </script>
+</body>
+</html>
